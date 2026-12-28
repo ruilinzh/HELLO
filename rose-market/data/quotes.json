@@ -1,0 +1,7 @@
+[
+  { "date": "2026-06-01", "north": 10, "south": 11 },
+  { "date": "2026-06-02", "north": 12, "south": 10 },
+  { "date": "2026-06-03", "north": null, "south": 13 },
+  { "date": "2026-06-04", "north": 15, "south": 14 },
+  { "date": "2026-06-05", "north": 13, "south": 15 }
+]

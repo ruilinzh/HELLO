@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>红玫瑰批发行情 · 花序</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header><div class="wrap bar">
+    <div class="brand">
+      <svg viewBox="-20 -20 40 40" aria-hidden="true">
+        <defs><ellipse id="petal" cy="-9" rx="5.6" ry="10"/></defs>
+        <g fill="currentColor">
+          <use href="#petal"/><use href="#petal" transform="rotate(45)"/>
+          <use href="#petal" transform="rotate(90)"/><use href="#petal" transform="rotate(135)"/>
+          <use href="#petal" transform="rotate(180)"/><use href="#petal" transform="rotate(225)"/>
+          <use href="#petal" transform="rotate(270)"/><use href="#petal" transform="rotate(315)"/>
+        </g><circle r="4.2" fill="white"/>
+      </svg>花序
+    </div>
+    <span class="channel">鲜花批发行情</span>
+    <span class="sample">模拟数据</span>
+  </div></header>
+  <main class="wrap" hidden>
+    <section class="toolbar">
+      <div><h1>红玫瑰行情</h1><p>两地同规格报价 · 元/扎</p></div>
+      <div class="dates">
+        <label>开始日期<input type="date" id="from"></label>
+        <span>至</span>
+        <label>结束日期<input type="date" id="to"></label>
+        <button id="reset">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 10a8 8 0 1 1 1 7M4 4v6h6"/></svg>重置
+        </button>
+      </div>
+    </section>
+    <div class="layout">
+      <section class="card panel">
+        <div class="stats" aria-live="polite">
+          <div>区间天数<strong id="total"></strong></div>
+          <div>可比天数<strong id="valid"></strong></div>
+          <div>平均价差 <small>北 − 南</small><strong id="mean"></strong></div>
+        </div>
+        <div class="plot">
+          <div class="heading"><h2>报价走势</h2>
+            <div class="legend"><span>北市</span><span>南市</span><span>缺报</span></div>
+          </div>
+          <p class="hint">横向拖选日期区间，点击区间内任一天查看报价</p>
+          <div id="chart" role="group" aria-label="报价走势和每日价差"></div>
+        </div>
+      </section>
+      <aside>
+        <section class="focus" aria-live="polite">
+          <svg class="rose" viewBox="0 0 200 200" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.3">
+            <g transform="rotate(24 100 95)">
+              <path d="M102 155Q119 178 118 216M106 155Q77 169 54 150Q81 159 89 147M122 148Q148 153 159 130Q135 144 130 136"/>
+              <path d="M56 68Q46 31 86 32Q108 6 139 38Q174 33 166 77Q196 94 159 123Q148 156 105 156Q63 166 46 132Q15 115 28 77Q40 76 56 68Z"/>
+              <path d="M28 77C57 88 86 69 113 111Q133 146 159 123M46 132Q63 131 82 153M56 68Q72 32 108 51Q146 52 145 88M86 32Q113 27 139 38Q173 68 136 103Q125 111 120 121"/>
+              <path d="M166 77Q149 77 129 105L115 113M65 79Q61 61 87 58Q112 46 129 64Q144 85 118 100L111 109M78 82Q77 69 105 67Q127 67 112 87L102 98Q87 77 116 76M87 58Q110 59 123 83L120 98M79 83Q109 87 126 66"/>
+              <path d="M39 88Q84 79 99 115Q111 143 135 145M44 99Q74 90 95 117M45 111Q69 99 88 118M59 120Q81 113 98 136M148 111Q152 98 171 91M153 115L170 102M69 54Q74 42 90 39M143 49Q156 60 148 77M115 42Q128 43 132 49"/>
+            </g>
+          </svg>
+          <div class="focus-heading">单日核对<div><button id="prev" aria-label="前一天">‹</button><button id="next" aria-label="后一天">›</button></div></div>
+          <h2 id="day"></h2>
+          <div class="prices"><div>北市<strong id="north"></strong></div><div>南市<strong id="south"></strong></div></div>
+          <div class="delta">当日价差<span id="reason"></span><b id="diff"></b></div>
+        </section>
+        <section class="card details">
+          <div class="heading"><h2>逐日明细</h2><small>元/扎</small></div>
+          <table>
+            <thead><tr><th>日期</th><th>北市</th><th>南市</th><th>价差</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </section>
+      </aside>
+    </div>
+  </main>
+  <p class="wrap" id="status" role="status">正在加载报价…</p>
+  <script type="module" src="src/app.js"></script>
+</body>
+</html>
